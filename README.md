@@ -8,13 +8,11 @@ Bare-metal embedded project with ARM Cortex-M4 and an OLED display
 - Timed events that decrease bars and flash the RGB LED
 - Button inputs to increase bars
 - SSD1306 OLED display for bars, mood, and days alive
-- Death state + reset
-- Runs from USB or power bank (no PC required after flashing)
 
 ## Hardware
 - TI Tiva C Series LaunchPad (TM4C123GH6PM)
 - 0.96" SSD1306 OLED (I2C, address 0x3C)
-- Common-cathode RGB LED + 3× 330 Ω resistors
+- RGB LED + 3× 330 Ω resistors
 - 4× push buttons
 - Breadboard + jumper wires
 
@@ -37,7 +35,7 @@ Bare-metal embedded project with ARM Cortex-M4 and an OLED display
 - Bare-metal C
 - Custom register headers
 - SysTick 1 ms tick
-- I2C master driver written from the datasheet
+- I2C master driver written from the [datasheet](assets/datasheet_tm4c123gh6pm.pdf)
 - Simple state machine for pet logic
 
 ## Building & Flashing
@@ -89,8 +87,8 @@ Power the board and watch the OLED and RGB LED.
 | Play   | Happy up   | <img src="assets/pixil-frame-8-play.png" alt="play" width="100"> |
 
 ### Gameplay
-- At start, bars for health (H), food (F), clean (C), and joy (J) are full.
-- Bar divisions decrease over time.
+- At start, bars for health (H), food (F), clean (C), and joy (J) are full
+- Bar divisions decrease over time
 - Press buttons to raise the corresponding bar
 - When a bar hits 0 the pet dies (solid red)
 - Press any button to reset
